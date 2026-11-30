@@ -12,6 +12,6 @@ export default defineConfig({
     options: { typeAware: true, typeCheck: true },
   },
   fmt: {
-    ignorePatterns: ["dist/**", ".void/**", "contents/**", "src/style.css"],
+    ignorePatterns: ["dist/**", ".void/**", ".space/**", "contents/**", "src/style.css"],
   },
 });
