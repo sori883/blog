@@ -20,6 +20,11 @@
       "matchDepTypes": ["overrides"],
       "matchUpdateTypes": ["major"],
       "enabled": false
+    },
+    {
+      "description": "typescript-eslint does not support TypeScript 7 yet (peer: <6.1.0)",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
     }
   ],
   "npm": {
