@@ -4,11 +4,11 @@
   "type": "module",
   "scripts": {
     "dev": "vp dev --host",
-    "build": "vp build",
+    "build": "vp build && rm -rf .cloudflare",
     "check": "void prepare && vp check",
     "test": "vp test",
-    "preview": "vp build && wrangler dev -c wrangler.deploy.jsonc",
-    "deploy:worker": "vp build && wrangler deploy -c wrangler.deploy.jsonc",
+    "preview": "bun run build && wrangler dev -c wrangler.deploy.jsonc",
+    "deploy:worker": "bun run build && wrangler deploy -c wrangler.deploy.jsonc",
     "write:new": "node scripts/new-write.mjs"
   },
   "devDependencies": {
