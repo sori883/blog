@@ -17,7 +17,6 @@ export function pageHead({
   const fullTitle = title ? `${title} | sori883.dev` : "sori883.dev";
   return {
     title: fullTitle,
-    titleTemplate: "",
     meta: [
       { name: "description", content: description },
       { property: "og:description", content: description },

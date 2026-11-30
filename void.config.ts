@@ -3,7 +3,6 @@ import { defineConfig } from "void/config";
 export default defineConfig({
   output: "static",
   head: {
-    titleTemplate: "%s | sori883.dev",
     htmlAttrs: { lang: "ja" },
     meta: [
       { charset: "utf-8" },

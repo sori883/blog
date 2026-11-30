@@ -21,3 +21,6 @@ ts	phase	decision	why	evidence	result
 2026-11-30T12:46:59Z	tooling	git commit -aで利用者の未コミットの削除まで入れてしまい、push前にreset --softで取り消した	削除を入れるかは利用者が決めること	git status: 14件の D が作業ツリーに戻った	取り消し済み
 2026-11-30T12:46:59Z	verify	コミット済みの内容だけのworktreeでcheck・test・build・auditを回した	CIと同じ条件にするため	scratchpad/clean	fmtは利用者の削除予定10ファイルだけで失敗。lint・型・test 8件・build・auditは通る
 2026-11-30T12:47:48Z	tooling	利用者の判断で、作業ツリーにあった14件の削除を別コミットでこのPRに入れた	CIのfmtが落ちる残りの原因だった	AskUserQuestionの回答: このPRで削除する	きれいなworktreeでvp check pass
+2026-11-30T12:55:20Z	review	Sonnetに判断ログと差分を点検させた	作業者と別の目で、弱い証拠と抜けを探すため	subagent report（ブランチ保護の必須チェック名、デプロイの順番、audit範囲、titleTemplateの死に設定ほか）	指摘を受けて対応を分けた
+2026-11-30T12:55:20Z	tooling	void.config.tsのtitleTemplateとsrc/head.tsのtitleTemplate:""を消した	pageHeadが完全なタイトルを作るので、全体の設定は使われていなかった	全ページの<title>をソートして比べ差分なし	VERIFIED
+2026-11-30T12:55:20Z	tooling	auditをbun audit --prodからbun auditに変えた（記録の抜けを補う行）	直接依存がすべてdevDependenciesになり、--prodでは何も調べなくなるため	.github/workflows/ci.yml	CI audit pass
