@@ -26,7 +26,7 @@
     "honox": "^0.1.63"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261128.1",
+    "@cloudflare/workers-types": "^5.20261129.1",
     "@eslint/js": "^10.0.1",
     "@hono/eslint-config": "^2.1.1",
     "@hono/vite-build": "^1.11.1",
