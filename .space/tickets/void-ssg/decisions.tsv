@@ -16,3 +16,8 @@ ts	phase	decision	why	evidence	result
 2026-11-30T12:40:51Z	tooling	型の誤りをわざと入れてvp checkが落ちることを確かめた	typeCheckが本当に動いているかの陰性対照	src/bad.ts（確認後に削除）	検出した
 2026-11-30T12:45:19Z	verify	wrangler dev -c wrangler.deploy.jsoncで_redirects・404・sitemap・robotsを確かめた	Workerのコード無しで今の転送が効くことを確かめるため	curl: /write/ 301, /write/ipa-sa-pm2 301, /likes 302, /nope 404	VERIFIED
 2026-11-30T12:45:19Z	ship	移行を1コミットにまとめ、下書きPRを開いた	途中の状態（HonoXとVoidの併存）は動かないので、分けても検証できる単位にならない	commit 1ed84af, https://github.com/sori883/blog/pull/529	open（ダッシュボードの変更待ち）
+2026-11-30T12:46:59Z	verify	CIのcheckが整形で落ちた。.space/の記録と、作業ツリーで削除済み・未コミットの.agents/等が対象だった	ローカルのvp checkは.space/kb作成前で、.agents/等も手元に無かったので、CIと条件が違った	gh run 46421708325 job check	NOT VERIFIED → 原因特定
+2026-11-30T12:46:59Z	tooling	.space/**をfmtのignorePatternsに足した	ticket.ts・knowledge.tsが形式を管理するファイルで、整形すると読めなくなるおそれがある	vite.config.ts:15	push済み
+2026-11-30T12:46:59Z	tooling	git commit -aで利用者の未コミットの削除まで入れてしまい、push前にreset --softで取り消した	削除を入れるかは利用者が決めること	git status: 14件の D が作業ツリーに戻った	取り消し済み
+2026-11-30T12:46:59Z	verify	コミット済みの内容だけのworktreeでcheck・test・build・auditを回した	CIと同じ条件にするため	scratchpad/clean	fmtは利用者の削除予定10ファイルだけで失敗。lint・型・test 8件・build・auditは通る
+2026-11-30T12:47:48Z	tooling	利用者の判断で、作業ツリーにあった14件の削除を別コミットでこのPRに入れた	CIのfmtが落ちる残りの原因だった	AskUserQuestionの回答: このPRで削除する	きれいなworktreeでvp check pass
