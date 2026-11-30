@@ -2,7 +2,9 @@
 dist/
 
 # dev
-.hono/
+.void/
+.void-wrangler.jsonc
+.cloudflare/
 .wrangler/
 .yarn/
 !.yarn/releases
@@ -29,10 +31,6 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
-
-# tests
-playwright-report/
-test-results/
 
 # misc
 .DS_Store

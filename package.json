@@ -1,64 +1,38 @@
 {
-  "name": "contentfulblog",
+  "name": "blog",
+  "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host",
-    "build": "vite build --mode client && vite build",
-    "preview": "bun run build && wrangler dev",
-    "deploy:worker": "bun run build && wrangler deploy",
-    "clean": "rm -rf dist/ node_modules/",
-    "lint": "eslint .",
-    "format": "prettier --check \"**/*.{ts,tsx}\" --cache",
-    "format:fix": "prettier --write \"**/*.{ts,tsx}\" --cache",
-    "test:e2e": "bun run test:content && bun run test:dev && bun run build && playwright test",
-    "typecheck": "tsc --noEmit",
-    "write:new": "node scripts/new-write.mjs",
-    "test:content": "playwright test -c playwright.content.config.ts",
-    "test:dev": "playwright test -c playwright.dev.config.ts"
-  },
-  "private": true,
-  "engines": {
-    "node": ">=26.13.1"
-  },
-  "packageManager": "bun@1.4.5",
-  "dependencies": {
-    "hono": "^4.13.23",
-    "honox": "^0.1.63"
+    "dev": "vp dev --host",
+    "build": "vp build && rm -rf .cloudflare",
+    "check": "void prepare && vp check",
+    "test": "vp test",
+    "preview": "bun run build && wrangler dev -c wrangler.deploy.jsonc",
+    "deploy:worker": "bun run build && wrangler deploy -c wrangler.deploy.jsonc",
+    "write:new": "node scripts/new-write.mjs"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261129.1",
-    "@eslint/js": "^10.0.1",
-    "@hono/eslint-config": "^2.1.1",
-    "@hono/vite-build": "^1.11.1",
-    "@hono/vite-dev-server": "^0.26.1",
-    "@hono/vite-ssg": "^0.3.3",
-    "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
     "@tailwindcss/vite": "^4.3.5",
-    "@twemoji/parser": "^17.0.2",
     "@types/markdown-it": "^14.2.0",
     "@types/node": "^26.6.11",
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-react-hooks": "^7.1.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@void/react": "^1.12.2",
     "markdown-it": "^15.0.3",
-    "miniflare": "5.20261006.2-beta",
-    "playwright": "^1.65.1",
-    "prettier": "^3.10.1",
-    "prettier-plugin-tailwindcss": "^0.8.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",
-    "typescript": "~6.0.3",
-    "typescript-eslint": "^8.74.0",
-    "vite": "^8.4.0",
+    "typescript": "^7.0.2",
+    "vite-plus": "^1.8.0",
+    "void": "^1.12.2",
     "wrangler": "^4.169.1",
     "yaml": "^2.9.1"
   },
   "overrides": {
-    "brace-expansion@>=1.0.0 <1.1.22": "^1.1.22",
-    "brace-expansion@>=5.0.0 <5.0.13": "^5.0.13",
-    "js-yaml@>=4.0.0 <4.3.2": "^4.3.2",
-    "source-map-js@>=1.0.0 <1.2.2": "^1.2.2",
-    "undici@>=7.0.0 <7.30.1": "^7.30.1",
-    "@hono/node-server@>=1.19.10 <2.1.3": "^2.1.11",
-    "minimatch@>=7.0.0 <11.0.1": "^11.0.9"
-  }
+    "esbuild@>=0.18.0 <0.25.0": "^0.25.12"
+  },
+  "engines": {
+    "node": ">=26.13.1"
+  },
+  "packageManager": "bun@1.4.5"
 }

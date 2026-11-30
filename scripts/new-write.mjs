@@ -16,5 +16,8 @@ if (existsSync(directory)) {
 const updated = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
 mkdirSync(path.join(directory, "assets"), { recursive: true });
 writeFileSync(path.join(directory, "assets", ".gitkeep"), "");
-writeFileSync(path.join(directory, "index.md"), `---\ntitle: タイトル\nupdated: ${updated}\n---\n\nここから本文を書きます。\n`);
+writeFileSync(
+  path.join(directory, "index.md"),
+  `---\ntitle: タイトル\nupdated: ${updated}\n---\n\nここから本文を書きます。\n`,
+);
 console.log(`作成しました: ${path.join(directory, "index.md")}`);

@@ -1,51 +1,17 @@
-import path from "node:path";
-import honox from "honox/vite";
-import client from "honox/vite/client";
-import adapter from "@hono/vite-dev-server/cloudflare";
-import ssg from "@hono/vite-ssg";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "vite";
+import { voidReact } from "@void/react/plugin";
+import { voidPlugin } from "void";
+import { defineConfig } from "vite-plus";
 
-import { writeAssets } from "./build/write-assets";
+import { writes } from "./src/write/plugin.ts";
 
-export default defineConfig(({ mode }) => {
-  return mode === "client"
-    ? {
-        plugins: [client(), tailwindcss()],
-        resolve: {
-          alias: { "@": path.resolve(__dirname, "./app") },
-        },
-        build: {
-          rollupOptions: {
-            input: [
-              "./app/client.ts",
-              "./app/css/style.css",
-              "./app/css/content.css",
-            ],
-            output: {
-              assetFileNames: "static/assets/[name].[ext]",
-            },
-          },
-        },
-      }
-    : {
-        ssr: {
-          target: "node",
-          external: ["@twemoji/parser", "markdown-it", "yaml"],
-        },
-        build: { emptyOutDir: false },
-        resolve: {
-          alias: { "@": path.resolve(__dirname, "./app") },
-          builtins: [/^node:/],
-        },
-        plugins: [
-          writeAssets(),
-          honox({
-            client: { input: ["./app/css/style.css"] },
-            devServer: { adapter },
-          }),
-          ssg({ entry: "./app/server.ts" }),
-          tailwindcss(),
-        ],
-      };
+export default defineConfig({
+  plugins: [writes({ root: "contents/write" }), voidPlugin(), voidReact(), tailwindcss()],
+  lint: {
+    ignorePatterns: ["dist/**", ".void/**"],
+    options: { typeAware: true, typeCheck: true },
+  },
+  fmt: {
+    ignorePatterns: ["dist/**", ".void/**", ".space/**", "contents/**", "src/style.css"],
+  },
 });
