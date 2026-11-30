@@ -1,0 +1,18 @@
+ts	phase	decision	why	evidence	result
+2026-11-30T12:34:44Z	frame	ページはReactのislandページ（*.island.tsx）で書く	islandを置かなければJSを1バイトも送らない。今のhono/jsxと書き方が近い	scratchpad/proto/dist/client/*.html（script 0個）	試作で確認
+2026-11-30T12:34:44Z	frame	記事はcontents/write/<slug>/index.mdのまま、Viteプラグインがビルド時にNodeで読み、仮想モジュールvirtual:writesで渡す	Voidのプリレンダーはworkerd内で動き、node:fsが無い。読むフォルダをプラグインの引数1か所にまとめられる	proto初回ビルドのエラー: No such module node:fs	試作で確認
+2026-11-30T12:34:44Z	frame	'@void/mdは使わない	改行を<br>にする設定と見出しを一段下げる設定が無く、今の記事の見た目が変わる。pages/の外のフォルダも読めない	void/docs/guide/pages-routing/markdown.md（Plugin OptionsはthemesとcopyLabelのみ）	見送り
+2026-11-30T12:34:44Z	frame	デプロイは今のWorkers Builds＋wrangler deployのまま、assets.directoryをdist/clientに変える。void deployは使わない	void deployだと/write/*がWorkerを通る構成になる。wranglerの静的アセットなら_redirectsもWorker無しで効く	proto/dist/ssr/wrangler.json（run_worker_first: /write/*）	open
+2026-11-30T12:34:44Z	frame	twemojiの依存とcontent.cssを消す。Tailwind・GA・new-writeスクリプト・Bunは残す	twemojiは固定の絵文字2つのURLを得るだけ。content.cssはどのページも.zncを使っていない。残すものは見た目と執筆の手順に効いている	grep znc app/*.tsx = 0件, app/routes/about/index.tsx	open
+2026-11-30T12:34:44Z	harness	今のmainをビルドし、dist一式を基準として保存した	移行後のURLの集合とHTMLを比べるため	scratchpad/baseline/	33ファイル
+2026-11-30T12:38:33Z	build	ルートのwrangler.jsoncをwrangler.deploy.jsoncに改名し、assets.directoryをdist/clientにした	Voidはvoid.config.tsがあるとルートのwrangler.jsonc/jsonでビルドを止める。void deployに移すとWorkerを通る構成になりうる	node_modules/void/dist/cloudflare-config-D9UFH_A5.mjs:141	Workers Buildsのデプロイコマンドの変更が要る
+2026-11-30T12:38:33Z	verify	基準と新しいdist/clientのファイル集合を比べた	URLが変わらないことを確かめるため	diff find結果: 404.htmlとassets/islands-client-*が増え、static/(HonoXのJS・CSS)が減っただけ	VERIFIED
+2026-11-30T12:38:33Z	verify	4ページ×2幅のフルページのスクリーンショットを画素で比べた	見た目が変わっていないことを確かめるため	.space/tickets/void-ssg/compare.mjs	8件すべてpixel-diff 0
+2026-11-30T12:38:33Z	verify	CSSを1か所変えたコピーで同じ比較を回した	差分0が比べ方の誤りでないことを確かめる陰性対照	scratchpad/vis/outneg/1280_about-diff.png	about 8750画素・write 5271画素の差を検出。比べ方は有効
+2026-11-30T12:40:51Z	verify	開発サーバーで下書き・画像・記事の書き換えの反映を確かめた	下書きは開発環境だけで見せる約束を守るため	curl localhost:5173 /write（sampleが出る）, /write-assets/sample/fox.webp 200	VERIFIED
+2026-11-30T12:40:51Z	verify	記事の日付を2026-02-30にしてビルドした	不正な記事がファイル名付きで止まることを確かめるため	build error: contents/write/ipa-sa-r1-pm2/index.md: updatedは実在する日付…	VERIFIED（戻して成功）
+2026-11-30T12:40:51Z	tooling	CIをcheck・test・build・auditの4ジョブにし、checkはvoid prepareのあとにvp checkを動かす	型検査に.void/routes.d.tsが要り、.void/はgitignoreで空のCIには無い	.void削除後のvp check: 3 errors → void prepare後 pass	VERIFIED（ローカル）
+2026-11-30T12:40:51Z	tooling	esbuild 0.18をoverridesで0.25系に上げた	Voidが引くdrizzle-kit経由の古いesbuildがauditに出た。このブログはdrizzle-kitを使わない	bun audit: No vulnerabilities found	VERIFIED
+2026-11-30T12:40:51Z	tooling	型の誤りをわざと入れてvp checkが落ちることを確かめた	typeCheckが本当に動いているかの陰性対照	src/bad.ts（確認後に削除）	検出した
+2026-11-30T12:45:19Z	verify	wrangler dev -c wrangler.deploy.jsoncで_redirects・404・sitemap・robotsを確かめた	Workerのコード無しで今の転送が効くことを確かめるため	curl: /write/ 301, /write/ipa-sa-pm2 301, /likes 302, /nope 404	VERIFIED
+2026-11-30T12:45:19Z	ship	移行を1コミットにまとめ、下書きPRを開いた	途中の状態（HonoXとVoidの併存）は動かないので、分けても検証できる単位にならない	commit 1ed84af, https://github.com/sori883/blog/pull/529	open（ダッシュボードの変更待ち）
