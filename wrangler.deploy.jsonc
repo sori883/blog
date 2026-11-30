@@ -1,0 +1,13 @@
+// Voidはルートのwrangler.jsoncを受け付けないため、この名前で置き、-cで渡す。
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sori883-dev",
+  "compatibility_date": "2025-09-18",
+  "assets": {
+    "directory": "./dist/client",
+    "not_found_handling": "404-page",
+  },
+  "observability": {
+    "enabled": true,
+  },
+}

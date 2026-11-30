@@ -1,0 +1,4 @@
+User-Agent: *
+Disallow: /about
+Allow: /
+Sitemap: https://sori883.dev/sitemap.xml
