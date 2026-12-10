@@ -24,7 +24,7 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite-plus": "^1.8.0",
-    "void": "^1.12.2",
+    "void": "^1.14.0",
     "wrangler": "^4.169.1",
     "yaml": "^2.9.1"
   },
