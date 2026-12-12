@@ -16,6 +16,11 @@
       "minimumReleaseAgeBuffer": null
     },
     {
+      "description": "Wait for Cloudflare Workers Builds to support new Node.js releases",
+      "matchDatasources": ["node-version"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
       "description": "Keep security overrides within their selected major version",
       "matchDepTypes": ["overrides"],
       "matchUpdateTypes": ["major"],
